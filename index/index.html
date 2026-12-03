@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf4ff">
+<title>百词斩｜学习体验优化交互原型</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<noscript><div style="position:fixed;z-index:9999;inset:0;background:#fff;padding:28px;color:#17315f;font:16px sans-serif;line-height:1.7">此学习体验示意需要启用 JavaScript 才能进行交互。请在浏览器设置中允许此网页运行 JavaScript。</div></noscript>
+<div class="app">
+  <div class="status"><span>17:20</span><div class="status-right"><span>▮▮▮</span><span>5G</span><span>35%</span><i class="battery"></i></div></div>
+
+  <main>
+    <section class="page active" id="homePage">
+      <div class="home-header">
+        <div class="brand-row"><div class="brand">百词斩</div><div class="brand-actions"><button class="round-action" data-action="showToast('搜索功能为交互示意')">⌕ 查询</button></div></div>
+        <div class="mode-switch" id="modeSwitch">
+          <span class="mode-slider" id="modeSlider"></span>
+          <button class="mode-option active" id="fastModeBtn" data-action="setMode('fast')"><span>ϟ</span> 极速模式</button>
+          <button class="mode-option" id="playModeBtn" data-action="setMode('play')"><span>🎮</span> 娱乐模式</button>
+        </div>
+      </div>
+      <div id="fastHome">
+        <section class="card fast-hero">
+          <div class="eyebrow">TODAY'S STUDY PLAN</div>
+          <div class="fast-title">今日学习</div><div class="fast-sub">雅思词汇真经 · 按计划稳步积累</div>
+          <div class="progress-line"><span id="homeProgress"></span></div>
+          <div class="progress-caption"><span id="homeProgressText">0 / 3527 词</span><span>今日目标 20 词</span></div>
+          <div class="hero-actions"><button class="primary" data-action="startJourney(0)">▣　开始背词<small style="display:block;font-size:9px;font-weight:600;opacity:.83;margin-top:1px">今日新学 1 组</small></button><button class="soft-btn" data-action="startJourney(1)">⟳　复习</button></div>
+        </section>
+        <div class="fast-tools">
+          <button class="tool-tile" data-action="showToast('单词本已打开（示意）')"><span class="tool-icon">▤</span><span><b>单词本</b><small>收藏与错词整理</small></span></button>
+          <button class="tool-tile" data-action="showToast('学习记录已打开（示意）')"><span class="tool-icon">▥</span><span><b>学习记录</b><small>查看每日进度</small></span></button>
+          <button class="tool-tile" data-action="showCourses('service')"><span class="tool-icon">♧</span><span><b>拓展学习</b><small>电台 · 影视 · 小讲堂</small></span></button>
+          <button class="tool-tile" data-action="showToast('听音辨词练习即将开始')"><span class="tool-icon">♫</span><span><b>听音练习</b><small>听发音，选释义</small></span></button>
+        </div>
+      </div>
+
+      <div id="playHome" style="display:none">
+        <section class="card play-hero">
+          <h1 class="play-title">单词大冒险</h1><div class="play-sub">闯关赢星星，解锁新的地图！</div>
+          <svg class="adventure-art" viewBox="0 0 420 190" role="img" aria-label="云朵、城堡、草地与宝箱组成的单词冒险场景">
+            <defs><linearGradient id="skyGrad" x2="0" y2="1"><stop stop-color="#91d1ff"/><stop offset="1" stop-color="#e4f6ff"/></linearGradient><linearGradient id="grassGrad" x2="0" y2="1"><stop stop-color="#a5e88e"/><stop offset="1" stop-color="#52bd83"/></linearGradient></defs>
+            <path d="M0 120 Q70 74 142 118 T285 115 T420 105 V190 H0Z" fill="url(#grassGrad)"/><path d="M0 150 Q100 112 205 150 T420 143 V190 H0Z" fill="#65c98d"/>
+            <g fill="#fff" opacity=".9"><ellipse cx="55" cy="42" rx="38" ry="16"/><circle cx="37" cy="34" r="17"/><circle cx="68" cy="31" r="22"/><ellipse cx="345" cy="37" rx="42" ry="16"/><circle cx="325" cy="29" r="18"/><circle cx="357" cy="24" r="21"/></g>
+            <g transform="translate(302 37)"><rect x="14" y="35" width="60" height="69" rx="5" fill="#f6a8e8"/><path d="M5 37 L43 3 L82 37Z" fill="#b37be9"/><rect x="34" y="68" width="19" height="36" rx="9" fill="#fff0b6"/><rect x="0" y="47" width="22" height="57" fill="#e2a0ed"/><path d="M-5 48 L11 22 L28 48Z" fill="#bd7ee8"/><path d="M62 47 L77 19 L92 47Z" fill="#bd7ee8"/><path d="M43 4 V-12" stroke="#7d9cf0" stroke-width="3"/><path d="M43 -12 L62 -7 L43 -1Z" fill="#ffb7ce"/></g>
+            <g transform="translate(38 47)"><circle cx="55" cy="45" r="38" fill="#ffd9a3"/><path d="M19 45 Q21 0 61 5 Q98 11 92 48 Q77 25 47 25 Q33 37 19 45Z" fill="#377dda"/><circle cx="43" cy="48" r="5" fill="#25385f"/><circle cx="69" cy="48" r="5" fill="#25385f"/><path d="M49 65 Q58 72 68 64" fill="none" stroke="#d87979" stroke-width="3" stroke-linecap="round"/><path d="M21 34 Q-2 23 10 9 Q34 0 42 22" fill="#2d8df0"/><path d="M22 82 Q55 72 89 84 L103 124 H7Z" fill="#ffca62"/><path d="M8 91 Q55 111 100 90" stroke="#fff0bd" stroke-width="8" fill="none"/></g>
+            <g transform="translate(180 126)"><path d="M0 22 L48 2 L95 22 L48 45Z" fill="#f8d078"/><path d="M0 22 V53 L48 77 V45Z" fill="#e7a950"/><path d="M95 22 V53 L48 77 V45Z" fill="#d88d3e"/><rect x="37" y="25" width="22" height="23" rx="4" fill="#fff0ac"/><circle cx="48" cy="36" r="4" fill="#d68c2e"/><path d="M27 11 Q48 -7 69 11" stroke="#fff1c3" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+            <g fill="#fff7a8"><path d="M133 30 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5Z"/><path d="M269 95 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/></g>
+          </svg>
+          <button class="adventure-cta" data-action="startJourney(0)">开始闯关　›</button>
+        </section>
+        <div class="play-minis"><button class="mini-card" data-action="startJourney(0)"><span><b>消消练</b><small>消除单词，轻松记忆</small></span><span>🧊</span></button><button class="mini-card" data-action="showToast('单词PK功能为示意')"><span><b>一站到底</b><small>单词PK，等你来战</small></span><span>🏆</span></button></div>
+        <section class="card" style="padding:14px;margin-bottom:14px"><div class="section-head" style="padding-bottom:8px"><h2>✦ 巩固练习</h2><button class="section-more" data-action="startJourney(1)">全部练习 ›</button></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px"><button class="cat-tab" data-action="startJourney(1)">单词选义</button><button class="cat-tab" data-action="startJourney(1)">看图拼写</button><button class="cat-tab" data-action="startJourney(2)">语境拼写</button><button class="cat-tab" data-action="startJourney(3)">综合复习</button></div></section>
+      </div>
+
+      <section class="section" id="adIntegratedSection">
+        <div class="section-head"><div><h2>🎁 课程与福利</h2><p>商业内容集中展示 · 根据学习需求自主选择</p></div><button class="section-more" data-action="showCourses('all')">更多 ›</button></div>
+        <div class="ad-panel"><div class="ad-grid">
+          <button class="ad-tile pro" data-action="showCourses('member')"><span class="ad-icon">👑</span><span><b>PRO会员</b><small>解锁更多学习权益</small></span></button>
+          <button class="ad-tile exam" data-action="showCourses('exam')"><span class="ad-icon">📘</span><span><b>考试课程</b><small>四六级 · 考研 · 雅思</small></span></button>
+          <button class="ad-tile service" data-action="showCourses('service')"><span class="ad-icon">🚀</span><span><b>学习服务</b><small>专项训练 · 进阶提升</small></span></button>
+          <button class="ad-tile welfare" data-action="showCourses('welfare')"><span class="ad-icon">🎁</span><span><b>活动福利</b><small>限时体验 · 优惠券</small></span></button>
+        </div><div class="ad-disclosure">推广内容集中于此栏目，用户可按需浏览，不影响正常背词。</div></div>
+      </section>
+    </section>
+
+    <section class="page" id="coursesPage">
+      <div class="page-head"><button class="back" data-action="goHome()">‹</button><div><strong>课程与福利</strong><small style="display:block">按需选择你感兴趣的学习服务</small></div><button class="section-more" data-action="goHome()">返回首页</button></div>
+      <div class="courses-intro"><h1>把学习资源放在一起</h1><p>PRO会员、考试课程、学习服务与活动福利统一展示。所有推广内容均明确标识，你可以自主选择是否体验。</p></div>
+      <div class="cat-tabs"><button class="cat-tab active" data-cat="all" data-action="filterCourses('all',this)">全部</button><button class="cat-tab" data-cat="member" data-action="filterCourses('member',this)">会员服务</button><button class="cat-tab" data-cat="exam" data-action="filterCourses('exam',this)">考试课程</button><button class="cat-tab" data-cat="service" data-action="filterCourses('service',this)">学习服务</button><button class="cat-tab" data-cat="welfare" data-action="filterCourses('welfare',this)">活动福利</button></div>
+      <div class="course-list" id="courseList"></div>
+    </section>
+
+    <section class="page" id="studyPage">
+      <div class="study-wrap">
+        <div class="study-top"><button class="back" data-action="goHome()">‹</button><div class="study-heading"><b id="studyTitle">单词训练</b><small id="studySubtitle">四轮练习 · 逐步巩固记忆</small></div><button class="exit-link" data-action="goHome()">退出</button></div>
+        <div class="stage-track" id="stageTrack"></div><div class="study-progress"><span id="studyProgressBar"></span></div>
+        <div id="studyContent"></div>
+      </div>
+    </section>
+
+    <section class="page" id="otherPage">
+      <div class="page-head"><button class="back" data-action="goHome()">‹</button><strong id="otherTitle">学习</strong><span></span></div>
+      <div class="card" style="padding:25px 20px;text-align:center;margin-top:18px"><div id="otherEmoji" style="font-size:48px">🎯</div><h2 id="otherHeading" style="font-size:19px;margin:10px 0 6px">继续你的学习</h2><p id="otherDesc" style="font-size:12px;color:#8793a8;line-height:1.7">选择一个学习任务，开始今天的积累。</p><button class="primary" style="width:100%;margin-top:13px" data-action="startJourney(0)">开始背词</button></div>
+    </section>
+  </main>
+  <section class="word-review-overlay" id="wordReviewOverlay" role="dialog" aria-modal="true" aria-label="单词复习"></section>
+  <nav class="bottom-nav"><button class="nav-item active" data-nav="home" data-action="navigate('home')"><span class="nav-icon">▣</span>单词</button><button class="nav-item" data-nav="study" data-action="navigate('study')"><span class="nav-icon">▤</span>学习</button><button class="nav-item" data-nav="training" data-action="navigate('training')"><span class="nav-icon">⚔</span>训练场</button><button class="nav-item" data-nav="me" data-action="navigate('me')"><span class="nav-icon">♙</span>我的</button></nav>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" data-action="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">图片线索</h3><button class="close" data-action="closeModal()">×</button></div><div id="modalBody"></div><button class="primary modal-cta" id="modalAction" data-action="closeModal()">知道了</button></div></div>
+
+<div class="quiz-ad-backdrop" id="quizAdBackdrop" data-action="if(event.target===this)closeQuizAd()" aria-hidden="true">
+  <section class="quiz-ad-sheet" role="dialog" aria-modal="true" aria-labelledby="quizAdTitle">
+    <div class="quiz-ad-top">
+      <div class="quiz-ad-brand"><span class="quiz-ad-brand-mark">斩</span><span>百词斩 · 学习体验</span></div>
+      <span class="quiz-ad-label">课程推广</span>
+      <button class="quiz-ad-close" type="button" data-action="closeQuizAd()" aria-label="关闭">×</button>
+    </div>
+    <div class="quiz-ad-hero">
+      <div class="quiz-ad-kicker">IELTS PRACTICE · VOCABULARY</div>
+      <div class="quiz-ad-title" id="quizAdTitle">2024年雅思真题风格练习 <span>模拟题</span></div>
+      <div class="quiz-ad-caption">精选考试同类型题目 · 完成一道小测验</div>
+    </div>
+    <div class="quiz-ad-question">
+      <div class="quiz-ad-qmeta"><span>英语选择题 · 单选</span><span>QUESTION 01 / 01</span></div>
+      <p class="quiz-ad-prompt">Governments should invest in public transport to _____ traffic congestion.</p>
+      <p class="quiz-ad-translation">选择最恰当的词语完成句子：政府应投资公共交通，以缓解交通拥堵。</p>
+      <div class="quiz-ad-options" id="quizAdOptions">
+        <button class="quiz-ad-option" type="button" data-choice="0" data-action="chooseQuizAdOption(0)"><span class="letter">A</span><span>alleviate</span></button>
+        <button class="quiz-ad-option" type="button" data-choice="1" data-action="chooseQuizAdOption(1)"><span class="letter">B</span><span>abandon</span></button>
+        <button class="quiz-ad-option" type="button" data-choice="2" data-action="chooseQuizAdOption(2)"><span class="letter">C</span><span>acquire</span></button>
+        <button class="quiz-ad-option" type="button" data-choice="3" data-action="chooseQuizAdOption(3)"><span class="letter">D</span><span>emerge</span></button>
+      </div>
+      <div class="quiz-ad-feedback" id="quizAdFeedback" aria-live="polite"></div>
+    </div>
+    <div class="quiz-ad-promo">
+      <div class="quiz-ad-promo-tag">✦ IELTS COURSE · 课程推广</div>
+      <div class="quiz-ad-promo-title">跟学两个月安心拿下雅思7+</div>
+      <div class="quiz-ad-promo-sub">雅思词汇积累 · 真题专项练习 · 阶段学习规划</div>
+    </div>
+    <div class="quiz-ad-actions">
+      <button class="quiz-ad-cta" id="quizAdCta" type="button" disabled data-action="openIeltsCourseDetails()">答对后了解课程</button>
+      <button class="quiz-ad-later" type="button" data-action="closeQuizAd()">暂不体验</button>
+    </div>
+    <div class="quiz-ad-disclaimer">本题为雅思真题风格模拟练习，非官方原题。课程推广信息及学习效果以实际课程说明为准。</div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="./app.js" defer></script>
+</body>
+</html>
